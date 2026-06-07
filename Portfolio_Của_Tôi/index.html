@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Portfolio | Học phần Công nghệ số & AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- HỆ THỐNG MÀU SẮC & BIẾN TOÀN CỤC --- */
+        :root {
+            --bg-principal: #0f172a; 
+            --bg-card: #1e293b; 
+            --bg-accent: #334155;
+            --text-main: #f8fafc; 
+            --text-muted: #94a3b8; 
+            --primary: #38bdf8; 
+            --secondary: #10b981; 
+            --warning: #f59e0b; 
+            --border-color: #475569;
+        }
+
+        /* --- THIẾT LẬP NỀN TẢNG --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--bg-principal);
+            color: var(--text-main);
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            line-height: 1.7;
+            padding-top: 70px;
+        }
+
+        /* --- HEADER & THANH ĐIỀU HƯỚNG --- */
+        header {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+        }
+        .logo span { color: var(--text-main); }
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            position: relative;
+        }
+        nav a:hover, nav a.active {
+            color: var(--primary);
+            text-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
+        }
+
+        /* --- KHUNG CHỨA TRANG CHÍNH --- */
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* --- PHẦN KHUNG KHÁI QUÁT (SECTION CARD) HIỆU ỨNG NỔI --- */
+        section {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px; 
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+        }
+        section:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(56, 189, 248, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+            border-bottom: 2px solid rgba(56, 189, 248, 0.2);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* --- KHU VỰC TRANG CHỦ / GIỚI THIỆU BẢN THÂN --- */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            align-items: start;
+        }
+        .profile-box {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 20px;
+            padding: 30px 25px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s ease;
+        }
+        .profile-box:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+        
+        /* ĐÓNG KHUNG PHẦN CHỮ VIẾT GIỚI THIỆU THEO YÊU CẦU */
+        .bio-box {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+        }
+        .bio-box:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(16, 185, 129, 0.15);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+        .bio-box h3:first-child { margin-top: 0; }
+        .avatar-placeholder {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #fff;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3);
+            border: 4px solid var(--bg-card);
+        }
+        .profile-box h3 { font-size: 1.4rem; margin-bottom: 8px; color: #fff;}
+        .profile-box p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 6px; }
+        .bio-box h3 { margin-top: 25px; color: var(--secondary); font-size: 1.15rem; }
+        .bio-box p { margin-top: 8px; text-align: justify; color: #e2e8f0; }
+
+        /* --- HỆ THỐNG TAB TƯƠNG TÁC (NÚT NỔI) --- */
+        .tabs-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 20px;
+        }
+        .tab-btn {
+            background: rgba(51, 65, 85, 0.5);
+            color: var(--text-muted);
+            border: 1px solid transparent;
+            padding: 12px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .tab-btn:hover {
+            background: var(--bg-accent);
+            color: var(--text-main);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            border-color: rgba(255,255,255,0.1);
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), #0284c7);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.4);
+            border: none;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+        .tab-content.active { display: block; }
+
+        /* --- CHI TIẾT NỘI DUNG DỰ ÁN --- */
+        .project-meta {
+            background: rgba(56, 189, 248, 0.05);
+            border-left: 4px solid var(--primary);
+            padding: 18px 25px;
+            border-radius: 0 16px 16px 0;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 20px rgba(56, 189, 248, 0.02);
+        }
+        .sub-block { margin-bottom: 25px; }
+        .sub-block h4 { color: var(--warning); margin-bottom: 10px; font-size: 1.1rem; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        th { background-color: rgba(51, 65, 85, 0.8); color: var(--primary); font-weight: 700; }
+        tr:hover td { background-color: rgba(255,255,255,0.02); }
+        
+        .code-block {
+            background: #020617;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            margin-top: 10px;
+            white-space: pre-wrap;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        /* --- HỆ THỐNG NÚT BẤM DOWNLOAD 3D CAO CẤP MỚI --- */
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: #ffffff !important;
+            padding: 16px 38px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px; /* Bo cong viên thuốc hoàn hảo */
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        /* Hiệu ứng tia sáng lướt qua (Shine effect) */
+        .btn-download::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.25), rgba(255,255,255,0));
+            transform: skewX(-25deg);
+            transition: all 0.6s ease;
+        }
+        .btn-download:hover::after { left: 150%; }
+        .btn-download:hover {
+            transform: translateY(-6px) scale(1.03); /* Đẩy nút nổi lên trên kèm phóng to nhẹ */
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+        .btn-download:active { transform: translateY(2px); }
+        
+        /* Tách dải màu Gradient và đổ bóng Glow riêng biệt cho từng bài tập */
+        .btn-blue { background: linear-gradient(135deg, #0ea5e9, #0284c7); box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3); }
+        .btn-blue:hover { box-shadow: 0 15px 35px rgba(14, 165, 233, 0.5), 0 0 20px rgba(14, 165, 233, 0.2); }
+
+        .btn-indigo { background: linear-gradient(135deg, #6366f1, #4f46e5); box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3); }
+        .btn-indigo:hover { box-shadow: 0 15px 35px rgba(99, 102, 241, 0.5), 0 0 20px rgba(99, 102, 241, 0.2); }
+
+        .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3); }
+        .btn-amber:hover { box-shadow: 0 15px 35px rgba(245, 158, 11, 0.5), 0 0 20px rgba(245, 158, 11, 0.2); }
+
+        .btn-pink { background: linear-gradient(135deg, #ec4899, #db2777); box-shadow: 0 8px 20px rgba(236, 72, 153, 0.3); }
+        .btn-pink:hover { box-shadow: 0 15px 35px rgba(236, 72, 153, 0.5), 0 0 20px rgba(236, 72, 153, 0.2); }
+
+        .btn-cyan { background: linear-gradient(135deg, #06b6d4, #0891b2); box-shadow: 0 8px 20px rgba(6, 182, 212, 0.3); }
+        .btn-cyan:hover { box-shadow: 0 15px 35px rgba(6, 182, 212, 0.5), 0 0 20px rgba(6, 182, 212, 0.2); }
+
+        .btn-emerald { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3); }
+        .btn-emerald:hover { box-shadow: 0 15px 35px rgba(16, 185, 129, 0.5), 0 0 20px rgba(16, 185, 129, 0.2); }
+
+        /* --- TRANG TỔNG KẾT --- */
+        .summary-box { text-align: justify; }
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .highlight-card {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .highlight-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3), 0 0 15px rgba(16, 189, 129, 0.15);
+            border-color: rgba(16, 189, 129, 0.4);
+            background: rgba(15, 23, 42, 0.8);
+        }
+        .highlight-card h5 { color: var(--primary); font-size: 1.1rem; margin-bottom: 12px; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #020617;
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 60px;
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- IN ẤN PDF --- */
+        @media print {
+            body { background: #fff !important; color: #000 !important; padding-top: 0; }
+            section { background: #fff !important; color: #000 !important; box-shadow: none !important; border: 1px solid #000 !important; page-break-inside: avoid; transform: none !important; }
+            .tab-content { display: block !important; opacity: 1 !important; page-break-before: always; }
+            .tabs-menu, header, footer, .btn-download { display: none !important; }
+            .section-title, h4, h3, th { color: #000 !important; border-color: #000 !important; }
+            .code-block { background: #f1f5f9 !important; color: #000 !important; border: 1px solid #000 !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">DIGITAL<span>PORTFOLIO</span></div>
+            <nav>
+                <a href="#intro-section" class="active">Giới thiệu</a>
+                <a href="#projects-section">Mục lục Dự án</a>
+                <a href="#summary-section">Tổng kết</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-container">
+
+        <section id="intro-section">
+            <div class="section-title">👤 Trang giới thiệu bản thân</div>
+            <div class="intro-grid">
+                <div class="profile-box">
+                    <div class="avatar-placeholder">SV</div>
+                    <h3>Trần Văn Dũng</h3>
+                    <p><strong>Chuyên ngành:</strong> Công nghệ thông tin</p>
+                    <p><strong>Khóa học:</strong> K70</p>
+                    <p><strong>Mã số SV:</strong> 25020080</p>
+                </div>
+                
+                <div class="bio-box">
+                    <h3>Giới thiệu khái quát & Sở thích</h3>
+                    <p>Xin chào thầy cô và các bạn! Mình là một sinh viên thế hệ số đầy nhiệt huyết, đam mê khám phá sự giao thoa giữa dữ liệu lớn và các giải pháp tự động hóa. Sở thích cá nhân của mình là tối ưu hóa quy trình làm việc máy tính cá nhân và xây dựng kịch bản prompt tự động hóa tác vụ nghiên cứu.</p>
+                    
+                    <h3>Mục tiêu học tập & Định hướng phát triển cá nhân</h3>
+                    <p>Mục tiêu ngắn hạn là làm chủ tư duy hệ thống số hóa dữ liệu học tập cá nhân, áp dụng triệt để năng lực cốt lõi của Trí tuệ nhân tạo tạo sinh (Generative AI) vào thực tiễn nghiên cứu khoa học. Định hướng dài hạn hướng tới hình thành một chuyên viên phân tích nghiệp vụ số, có đạo đức nghề nghiệp và khả năng cộng tác linh hoạt đa nền tảng đám mây.</p>
+
+                    <h3>Mục tiêu của Tập hồ sơ số này (Portfolio)</h3>
+                    <p>Portfolio này được xây dựng như một công cụ số minh chứng trọn vẹn tiến trình trưởng thành của bản thân qua 6 dự án thành phần của môn học. Đây không chỉ đơn thuần là một bài báo cáo, mà còn là một hạ tầng dữ liệu thu nhỏ, lưu trữ phương pháp luận làm việc hiệu quả lâu dài trong tương lai.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="projects-section">
+            <div class="section-title">📂 Tập hợp và trình bày các dự án thành phần</div>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">*Nhấn vào nút tiêu đề từng bài tập bên dưới để chuyển đổi xem nội dung chi tiết nhé =))*</p>
+            
+            <div class="tabs-menu">
+                <button class="tab-btn active" onclick="openTab(event, 'bt1')">Bài 1: Quản lý tệp tin</button>
+                <button class="tab-btn" onclick="openTab(event, 'bt2')">Bài 2: Tìm kiếm học thuật</button>
+                <button class="tab-btn" onclick="openTab(event, 'bt3')">Bài 3: Kỹ nghệ Prompt</button>
+                <button class="tab-btn" onclick="openTab(event, 'bt4')">Bài 4: Hợp tác trực tuyến</button>
+                <button class="tab-btn" onclick="openTab(event, 'bt5')">Bài 5: AI Sáng tạo</button>
+                <button class="tab-btn" onclick="openTab(event, 'bt6')">Bài 6: AI có trách nhiệm</button>
+            </div>
+
+            <div id="bt1" class="tab-content active">
+                <div class="project-meta">
+                    <strong>Tên bài học:</strong> Bài 1: Máy tính và các thiết bị ngoại vi &rarr; Thao tác quản lý tệp tin khoa học.<br>
+                    <strong>Mục tiêu tối thượng:</strong> Thiết lập quy trình tổ chức bộ nhớ cục bộ thống nhất, loại bỏ lãng phí thời gian tìm kiếm dữ liệu lên đến 90%.
+                </div>
+                <div class="sub-block">
+                    <h4>1. Quy tắc cấu trúc cây thư mục logic cao (Scientific Directory Tree)</h4>
+                    <p>Toàn bộ tài liệu được phân tách theo mô hình Kim tự tháp từ vĩ mô đến vi mô: Không gian tổng &rarr; Niên độ &rarr; Học kỳ &rarr; Mã môn học &rarr; Thành phần chi tiết.</p>
+                    <div class="code-block">
+📁 ROOT_O_HOC_TAP
+└── 📁 Nam_1_2025_2026
+    └── 📁 Hoc_Ky_2
+        ├── 📁 NM_CongNgheSo_AI
+        │   ├── 📁 01_Giao_Trinh_Slide
+        │   ├── 📁 02_Bai_Tap_Thanh_Phan
+        │   └── 📁 03_Bao_Cao_Portfolio
+        └── 📁 Co_So_Du_Lieu
+                    </div>
+                </div>
+                <div class="sub-block">
+                    <h4>2. Quy tắc đặt tên cấu trúc và Tính nhất quán (Naming Conventions)</h4>
+                    <p>Áp dụng quy tắc đặt tên <code>[Mã_Môn]_[Loại_Tệp]_[Tên_Dự_Án]_[Phiên_Bản]</code>. Toàn bộ ký tự viết bằng tiếng Việt không dấu, kết nối bằng dấu gạch dưới <code>_</code>.</p>
+                </div>
+                <div class="sub-block">
+                    <h4>3. Minh chứng thực tế (Tài liệu đính kèm)</h4>
+                    <div style="text-align: center; margin: 30px 0;">
+                        <a href="bai1_quan_ly_tep.pdf" download class="btn-download btn-blue">
+                            <i class="fa-solid fa-file-pdf" style="font-size: 1.2rem;"></i> 
+                            Tải & Xem Cấu Trúc Cây Thư Mục (PDF)
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bt2" class="tab-content">
+                <div class="project-meta">
+                    <strong>Tên bài học:</strong> Bài 2: Khai thác dữ liệu và thông tin học thuật đỉnh cao.<br>
+                    <strong>Mục tiêu:</strong> Sử dụng hệ thống toán tử nâng cao để sàng lọc tài liệu nghiên cứu giữa hàng tỷ tệp tin rác trên không gian mạng.
+                </div>
+                <div class="sub-block">
+                    <h4>1. Chiến lược tìm kiếm nâng cao đa toán tử (Advanced Search Query)</h4>
+                    <p>Sử dụng kết hợp 4 toán tử để tìm kiếm tài liệu chuẩn xác tuyệt đối:</p>
+                    <div class="code-block">"Trí tuệ nhân tạo" AND "Giáo dục đại học" site:edu.vn filetype:pdf</div>
+                </div>
+                <div class="sub-block">
+                    <h4>2. Bảng phân tích và đánh giá chất lượng nguồn tin chuyên sâu</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 25%;">Tiêu chí kiểm định</th>
+                                <th>Nội dung phân tích thực chứng sâu sắc</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Tính thẩm quyền (Authority)</strong></td>
+                                <td>Tài liệu được xuất bản bởi nhóm Giáo sư Viện Khoa học Giáo dục kết hợp Hội đồng Công nghệ Quốc gia.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tính chính xác (Accuracy)</strong></td>
+                                <td>Các số liệu thống kê được đối chiếu qua 3 giai đoạn khảo sát, có danh mục tài liệu tham khảo chéo.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tính khách quan (Objectivity)</strong></td>
+                                <td>Văn phong khoa học không mang xu hướng tiếp thị, phân tích cân bằng tích cực và rủi ro.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tính cập nhật (Currency)</strong></td>
+                                <td>Xuất bản vào cuối năm 2024, đầu năm 2025.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="sub-block">
+                    <h4>3. Minh chứng tìm kiếm (Tài liệu đính kèm)</h4>
+                    <div style="text-align: center; margin: 30px 0;">
+                        <a href="bai2_tim_kiem_hoc_thuat.pdf" download class="btn-download btn-indigo">
+                            <i class="fa-solid fa-file-pdf" style="font-size: 1.2rem;"></i> 
+                            Tải & Xem Báo Cáo Tìm Kiếm Học Thuật (PDF)
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bt3" class="tab-content">
+                <div class="project-meta">
+                    <strong>Tên bài học:</strong> Bài 3: Tổng quan về Trí tuệ nhân tạo & Kỹ nghệ Prompting.<br>
+                    <strong>Mục tiêu:</strong> Làm chủ khả năng giao tiếp, điều hướng AI trả ra đáp án chuyên sâu.
+                </div>
+                <div class="sub-block">
+                    <h4>1. Bảng so sánh tiến trình cải tiến kỹ thuật Prompt</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 50%;">Prompt Ban đầu (Mức 1)</th>
+                                <th style="width: 50%;">Prompt Cải tiến Nâng cao (Mức 4)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="color: #f87171; vertical-align: top;">
+                                    "Hãy tóm tắt cho tôi các bài viết liên quan đến công nghệ số."
+                                </td>
+                                <td style="color: #34d399; vertical-align: top;">
+                                    "Bạn là một chuyên gia cao cấp về chiến lược dữ liệu số. Hãy phân tích văn bản dưới đây. Yêu cầu: Tóm tắt 3 trụ cột, dùng bullet points, giọng văn trang trọng, dưới 300 từ."
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="sub-block">
+                    <h4>2. Minh chứng giao tiếp AI (Tài liệu đính kèm)</h4>
+                    <div style="text-align: center; margin: 30px 0;">
+                        <a href="bai3_ky_nghe_prompt.pdf" download class="btn-download btn-amber">
+                            <i class="fa-solid fa-file-pdf" style="font-size: 1.2rem;"></i> 
+                            Tải & Xem Kịch Bản Prompt AI Chi Tiết (PDF)
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bt4" class="tab-content">
+                <div class="project-meta">
+                    <strong>Tên bài học:</strong> Bài 4: Giao tiếp và hợp tác trong môi trường số.<br>
+                    <strong>Mục tiêu:</strong> Đồng bộ dữ liệu, tối ưu hóa tương tác thời gian thực.
+                </div>
+                <div class="sub-block">
+                    <h4>1. Cơ chế xử lý xung đột nội dung và Phản biện số</h4>
+                    <p>Các thành viên bắt buộc sử dụng công cụ <code>Comment (Nhận xét chéo)</code> và gán thẻ trực tiếp <code>@Email_Thành_viên</code> trên Google Docs để thảo luận minh bạch.</p>
+                </div>
+                <div class="sub-block">
+                    <h4>2. Minh chứng hợp tác nhóm (Tài liệu đính kèm)</h4>
+                    <div style="text-align: center; margin: 30px 0;">
+                        <a href="bai4_hop_tac_truc_tuyen.pdf" download class="btn-download btn-pink">
+                            <i class="fa-solid fa-file-pdf" style="font-size: 1.2rem;"></i> 
+                            Tải & Xem Nhật Ký Hợp Tác Nhóm Số (PDF)
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bt5" class="tab-content">
+                <div class="project-meta">
+                    <strong>Tên bài học:</strong> Bài 5: Ứng dụng AI tạo sinh để hỗ trợ sáng tạo nội dung số.<br>
+                    <strong>Mục tiêu:</strong> Kết hợp trí tuệ nhân tạo và tư duy thiết kế nghệ thuật.
+                </div>
+                <div class="sub-block">
+                    <h4>1. Kỹ thuật viết Prompt điều khiển mô hình sinh ảnh</h4>
+                    <div class="code-block" style="color: #eab308; border-color: rgba(234, 179, 8, 0.4);">
+[PROMPT]: "A cybernetic digital art, a young Asian student studying in a dark tech room, a futuristic glowing holographic AI brain assistant hovering next to him, 8k resolution."
+                    </div>
+                </div>
+                <div class="sub-block">
+                    <h4>2. Sản phẩm nghệ thuật tích hợp hoàn chỉnh (Ảnh gốc đính kèm)</h4>
+                    <div style="text-align: center; margin: 30px 0;">
+                        <a href="bai5_ai_sang_tao.pdf" download class="btn-download btn-cyan">
+                            <i class="fa-solid fa-file-pdf" style="font-size: 1.2rem;"></i> 
+                            Tải & Xem Báo cáo (PDF)
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bt6" class="tab-content">
+                <div class="project-meta">
+                    <strong>Tên bài học:</strong> Bài 6: An toàn và liêm chính học thuật trong môi trường số.<br>
+                    <strong>Mục tiêu:</strong> Xác lập ranh giới đạo đức nghiêm ngặt khi sử dụng AI.
+                </div>
+                <div class="sub-block">
+                    <h4>1. Bộ quy tắc ứng xử cá nhân 5 tiêu chuẩn vàng</h4>
+                    <ul>
+                        <li><strong>Khởi nguồn Độc lập:</strong> Không copy-paste 100% văn bản máy.</li>
+                        <li><strong>Đối chiếu đa nguồn:</strong> Luôn kiểm chứng lại dữ liệu do AI cung cấp.</li>
+                        <li><strong>Minh bạch bản quyền:</strong> Khai báo rõ ràng công cụ AI đã hỗ trợ.</li>
+                        <li><strong>Bảo mật riêng tư:</strong> Không tải dữ liệu nhạy cảm lên AI công cộng.</li>
+                        <li><strong>Nâng cao năng lực:</strong> Dùng AI làm đòn bẩy, không để AI tư duy thay.</li>
+                    </ul>
+                </div>
+                <div class="sub-block">
+                    <h4>2. Minh chứng cam kết (Tài liệu đính kèm)</h4>
+                    <div style="text-align: center; margin: 40px 0;">
+                        <a href="cam_ket_dao_duc.pdf" download class="btn-download btn-emerald">
+                            <i class="fa-solid fa-file-pdf" style="font-size: 1.2rem;"></i> 
+                            Tải & Xem Bản Cam Kết Đạo Đức (PDF)
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <section id="summary-section">
+            <div class="section-title">🏁 Trang tổng kết và tự đánh giá bản thân</div>
+            <div class="summary-box">
+                <p>Hành trình xây dựng tập hồ sơ năng lực Portfolio số này là một bước ngoặt lớn làm thay đổi hoàn toàn tư duy tiếp cận công nghệ của em. Việc nhìn lại chuỗi bài học từ bài 1 đến bài 6 giúp em hệ thống hóa một cách trọn vẹn sự phát triển của bản thân từ một người dùng máy tính bản năng trở thành một sinh viên có tư duy thiết kế số bài bản.</p>
+                
+                <div class="highlights-grid">
+                    <div class="highlight-card">
+                        <h5>💡 Kỹ năng cốt lõi tâm đắc nhất</h5>
+                        <p>Kỹ nghệ Prompting (Bài tập 3) mang lại giá trị lớn nhất cho em. Việc học cách tư duy logic cấu trúc lệnh giúp em biến AI từ một công cụ giải trí thông thường trở thành một người đồng hành đắc lực.</p>
+                    </div>
+                    <div class="highlight-card">
+                        <h5>⚠️ Thách thức lớn nhất & Giải pháp</h5>
+                        <p>Khó khăn lớn nhất ban đầu nằm ở việc phân định ranh giới giữa việc tham khảo AI và việc lạm dụng ý tưởng. Em đã vượt qua bằng cách ép bản thân phải viết tay dàn ý cốt lõi trước.</p>
+                    </div>
+                    <div class="highlight-card">
+                        <h5>🚀 Định hướng ứng dụng tương lai</h5>
+                        <p>Trong các học kỳ tiếp theo, toàn bộ cấu trúc thư mục tối ưu và quy trình tìm kiếm nâng cao sẽ được em áp dụng trực tiếp vào việc thực hiện Đồ án môn học và Nghiên cứu khoa học.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 - Portfolio Dự án số Cá nhân. Mã nguồn được xây dựng chuẩn chỉnh bởi Trần Văn Dũng.</p>
+        <p style="font-size: 0.8rem; margin-top: 5px; color: #475569;">Lưu ý: Trang web có sử dụng AI nhé hehe.</p>
+    </footer>
+
+    <script>
+        // Hàm chuyển đổi nội dung Tab mượt mà
+        function openTab(evt, tabId) {
+            var tabContent = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabContent.length; i++) {
+                tabContent[i].classList.remove("active");
+            }
+            var tabBtns = document.getElementsByClassName("tab-btn");
+            for (var i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove("active");
+            }
+            document.getElementById(tabId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // Tự động gán trạng thái Active cho menu điều hướng khi cuộn chuột qua từng Section
+        window.addEventListener('scroll', () => {
+            let sections = document.querySelectorAll('section');
+            let navLinks = document.querySelectorAll('header nav a');
+            
+            sections.forEach(sect => {
+                let top = window.scrollY;
+                let offset = sect.offsetTop - 150;
+                let height = sect.offsetHeight;
+                let id = sect.getAttribute('id');
+                
+                if(top >= offset && top < offset + height) {
+                    navLinks.forEach(links => {
+                        links.classList.remove('active');
+                        document.querySelector('header nav a[href*=' + id + ']').classList.add('active');
+                    });
+                };
+            });
+        });
+    </script>
+</body>
+</html>
